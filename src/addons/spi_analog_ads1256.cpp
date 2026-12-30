@@ -23,10 +23,11 @@ void SPIAnalog1256Input::setup() {
 
 void SPIAnalog1256Input::process() {
     // Read the first X channels
-    for (uint8_t i = 0; i < readChannelCount; i++) {
-        values[i] = ads->convertToVoltage(ads->cycleSingle());
+        for (uint8_t i = 0; i < 9; i++) {
+        float v = ads->convertToVoltage(ads->cycleSingle());
+        if (i < readChannelCount) values[i] = v;
+        if (i == 8) values[0] = v;
     }
-
     // Tells the ADC we're done sampling and flags to reset
     // the read cycle next time an ADC read is performed
     ads->stopConversion();
