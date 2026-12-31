@@ -52,11 +52,11 @@ void SPIAnalog1256Input::process() {
         //gamepad->state.rt = (uint8_t)(255.f * r);
 
 			  // Rust = ~1.528V (marge tot 1.49V), Volledig ingedrukt = 0.46V (geen marge) - Gemini
-        float l = std::clamp((1.49f - values[4]) / (1.49f - 0.46f), 0.0f, 1.0f);
+        float l = std::clamp((1.49f - values[4]) / (1.49f - 0.58f), 0.0f, 1.0f);
         gamepad->state.lt = (uint8_t)(255.f * l);
-
-        float r = std::clamp((1.49f - values[5]) / (1.49f - 0.46f), 0.0f, 1.0f);
+        float r = std::clamp((1.49f - values[5]) / (1.49f - 0.58f), 0.0f, 1.0f);
         gamepad->state.rt = (uint8_t)(255.f * r);
+
 
     }
 }
