@@ -41,8 +41,13 @@ void SPIAnalog1256Input::process() {
 
     if (enableTriggers) {
         gamepad->hasAnalogTriggers = enableTriggers;
-        gamepad->state.lt = convert24to8bit(values[4]);
-        gamepad->state.rt = convert24to8bit(values[5]);
+			//PS5 trigger fix at 3.3V
+        //gamepad->state.lt = convert24to8bit(values[4]);
+        //gamepad->state.rt = convert24to8bit(values[5]);
+			  float l = std::clamp((1.62f - values[4]) / (1.62f - 0.58f), 0.0f, 1.0f);
+        gamepad->state.lt = (uint8_t)(255.f * l);
+        float r = std::clamp((1.50f - values[5]) / (1.50f - 0.52f), 0.0f, 1.0f);
+        gamepad->state.rt = (uint8_t)(255.f * r);
     }
 }
 
