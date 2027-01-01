@@ -1,4 +1,4 @@
-Fix for AIN0 not reading and if you use BDM-010 ps5 triggers at 3.3V. Was for myself and the code is AI since i never learnt C++, but it works for my project.
+Fix for AIN0 not reading and if you use BDM-010 ps5 triggers at 3.3V. Was for myself and the code is AI since i never learnt C++, but it works for my project. Only updated for ADS1256, as i use that with a waveshare RP2040-plus. Rest is vanilla
 
 <p align="center">
   <a href="https://gp2040-ce.info">
