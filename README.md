@@ -1,3 +1,5 @@
+Fix for AIN0 not reading and if you use BDM-010 ps5 triggers at 3.3V. Was for myself and the code is AI since i never learnt C++, but it works for my project.
+
 <p align="center">
   <a href="https://gp2040-ce.info">
     <img alt="GP2040-CE" src="https://raw.githubusercontent.com/OpenStickCommunity/Site/main/docs/assets/images/gp2040-ce-logo.png" />
